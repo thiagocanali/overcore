@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d12"><title>OVERCORE — Momentum Is Power</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <canvas id="stage" aria-label="3D multiplayer arena"></canvas>
+  <div class="vignette"></div>
+  <div id="menu" class="overlay">
+    <header class="topline"><span class="brand-small">OC / 001</span><span class="online"><span id="statusDot" class="dot"></span><span id="connection">CONNECTING</span> <span class="separator">/</span> <b id="onlineMenu">0</b> OPERATORS ONLINE</span></header>
+    <main class="main-menu">
+      <div class="eyebrow"><span class="pill">ARENA FPS</span> MOVEMENT-BASED COMBAT SYSTEM</div>
+      <div class="wordmark">OVER<span>CORE</span><span class="period">.</span></div>
+      <div class="motto">MOMENTUM <strong>IS POWER</strong></div>
+      <p class="description">MOVE FASTER. CHARGE HARDER. CONTROL THE CORE.<br>ENTER THE GRID. DOMINATE THE ARENA.</p>
+      <div class="menu-actions"><button id="play" class="primary">DEPLOY TO ARENA <span>↗</span></button><button id="settingsBtn" class="secondary">SETTINGS <span>⚙</span></button><button id="helpBtn" class="secondary">HOW TO PLAY <span>?</span></button></div>
+      <div id="menuError" class="error" role="status"></div>
+    </main>
+    <footer class="footline"><span>BUILD 0.1 // EXPERIMENTAL MULTIPLAYER</span><span>ENGINEERED FOR MOMENTUM</span></footer>
+  </div>
+  <div id="hud" class="hidden" aria-live="off">
+    <div class="hud-top"><div class="hud-label">OVERCORE <span>// FFA</span></div><div class="hud-counter"><span id="onlineHud">1</span> ONLINE <span class="hud-divider">|</span> <span id="kills">0</span> K / <span id="deaths">0</span> D</div></div>
+    <div id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+    <div id="hitmarker">×</div>
+    <div class="bottom-left"><div class="labelrow"><span>INTEGRITY</span><strong id="hpText">100</strong></div><div class="meter"><div id="hpBar" class="bar cyan"></div></div><div class="labelrow after"><span>OVERDRIVE <span id="boostTag">// MOMENTUM</span></span><strong id="overText">0%</strong></div><div class="meter"><div id="overBar" class="bar coral"></div></div></div>
+    <div class="bottom-right"><div class="ability"><span class="keycap">SHIFT</span><span>KINETIC DASH</span><b id="dashText">READY</b></div><div class="labelrow"><span>PULSE CARBINE <small>// THERMAL LOAD</small></span><strong id="heatText">0%</strong></div><div class="meter"><div id="heatBar" class="bar cyan"></div></div><div class="weapon-name">P-01 <span>PLASMA SYSTEM</span></div></div>
+    <div id="killfeed" class="killfeed"></div><div id="reticleMessage" class="reticle-message"></div>
+    <div class="foot-hud">WASD MOVE &nbsp; / &nbsp; SPACE JUMP &nbsp; / &nbsp; SHIFT DASH &nbsp; / &nbsp; TAB SCOREBOARD &nbsp; / &nbsp; ESC PAUSE</div>
+  </div>
+  <div id="scoreboard" class="panel hidden"><div class="panel-head"><h2>ARENA RANKINGS</h2><span>FREE FOR ALL // LIVE</span></div><table><thead><tr><th>#</th><th>OPERATOR</th><th>K</th><th>D</th><th>PTS</th></tr></thead><tbody id="scoreRows"></tbody></table><p class="panel-foot">HOLD TAB TO VIEW</p></div>
+  <div id="pause" class="overlay modal hidden"><div class="dialog"><div class="eyebrow">SESSION INTERRUPTED</div><h2>PAUSED<span>.</span></h2><p>YOUR OPERATOR REMAINS IN THE ARENA.</p><button id="resume" class="primary">RESUME <span>↗</span></button><button id="pauseSettings" class="secondary">SETTINGS</button><button id="leave" class="secondary">LEAVE ARENA</button></div></div>
+  <div id="settings" class="overlay modal hidden"><div class="dialog"><div class="eyebrow">SYSTEM CONFIGURATION</div><h2>SETTINGS<span>.</span></h2><label>MOUSE SENSITIVITY <output id="sensitivityValue"></output><input id="sensitivity" type="range" min="0.4" max="3" step="0.1"></label><label>MASTER VOLUME <output id="volumeValue"></output><input id="volume" type="range" min="0" max="100" step="5"></label><label>FIELD OF VIEW <output id="fovValue"></output><input id="fov" type="range" min="65" max="110" step="1"></label><label>GRAPHICS QUALITY<select id="quality"><option value="low">LOW</option><option value="medium">MEDIUM</option><option value="high">HIGH</option></select></label><label class="checkbox-label"><input type="checkbox" id="effects"> ENABLE ENERGY EFFECTS</label><button id="closeSettings" class="primary">SAVE & CLOSE <span>✓</span></button></div></div>
+  <div id="help" class="overlay modal hidden"><div class="dialog"><div class="eyebrow">OPERATOR TRAINING</div><h2>HOW TO PLAY<span>.</span></h2><p>Speed generates OVERDRIVE. At maximum charge, the Pulse Carbine fires 30% faster. Dash aggressively, chain movement, and avoid thermal overload.</p><div class="controls-grid"><span>W A S D</span><b>MOVE</b><span>MOUSE</span><b>AIM</b><span>LMB</span><b>FIRE</b><span>SPACE</span><b>JUMP</b><span>SHIFT</span><b>KINETIC DASH</b><span>TAB</span><b>RANKINGS</b><span>ESC</span><b>UNLOCK POINTER</b></div><button id="closeHelp" class="primary">UNDERSTOOD <span>↗</span></button></div></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/game.js"></script>
+</body>
+</html>
