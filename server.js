@@ -69,7 +69,7 @@ function spawnFor(id) {
 function resetPlayer(p) {
   const [x, z] = spawnFor(p.id);
   Object.assign(p, { x, y: 0, z, vx: 0, vy: 0, vz: 0, hp: 100, heat: 0,
-    overheated: false, overdrive: 0, alive: true, grounded: true,
+    overheated: false, overdrive: 0, alive: true, grounded: true, dashHeld: false,
     lastDamage: -1e9, lastShot: -1e9, lastDash: -1e9, respawnAt: 0 });
   p.input = { forward: 0, strafe: 0, jump: false, dash: false, shooting: false, seq: 0 };
 }
@@ -181,7 +181,9 @@ function step(p, dt, now, io) {
   }
   p.vx += dx * accel * dt;
   p.vz += dz * accel * dt;
-  if (input.dash && now - p.lastDash >= CFG.dashCooldown) {
+  const dashPressed = input.dash && !p.dashHeld;
+  p.dashHeld = input.dash;
+  if (dashPressed && now - p.lastDash >= CFG.dashCooldown) {
     const d = Math.hypot(dx, dz) > 0.1 ? { x: dx, z: dz } : { x: -Math.sin(p.yaw), z: -Math.cos(p.yaw) };
     p.vx = d.x * CFG.dashSpeed; p.vz = d.z * CFG.dashSpeed;
     p.lastDash = now;

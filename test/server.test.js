@@ -50,6 +50,19 @@ test('HTTP, player join, replicated state, authoritative combat and disconnect',
   const ray=await shot;
   assert.equal(ray.id,av.id);assert.equal(ray.hit,bv.id);
   assert.ok(pb.hp<100);assert.ok(pa.heat>0);
+  // A second authoritative shot finishes the victim and schedules respawn.
+  pb.hp = 20;
+  pa.lastShot = -1e9;
+  const elimination=once(b,'elimination');
+  const killed=await elimination;
+  assert.equal(killed.killer,av.id);
+  assert.equal(killed.victim,bv.id);
+  assert.equal(pa.kills,1);
+  assert.equal(pb.deaths,1);
+  assert.equal(pb.alive,false);
+  const back=await once(b,'respawn',4500);
+  assert.equal(back.hp,100);
+  assert.equal(back.alive,true);
   a.emit('input',{seq:2,forward:0,strafe:0,yaw:-Math.PI/2,pitch:0,jump:false,dash:false,shooting:false});
   const left=once(b,'left');a.disconnect();assert.equal(await left,av.id);
   assert.equal(players.size,1);

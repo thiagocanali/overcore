@@ -38,18 +38,23 @@ function box(parent, material, x,y,z,w,h,d) {
 }
 function lines(parent, x,y,z,w,h,d, color=0x00e5ff) {
   const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,d)), new THREE.LineBasicMaterial({ color, transparent:true, opacity:.63 }));
-  edges.position.set(x,y,z); parent.add(edges); return edges;
+  edges.position.set(x,y,z); parent.add(edges);
+  ownedLevelResources.push(edges.geometry, edges.material); return edges;
 }
 const gridMat = new THREE.LineBasicMaterial({color:0x00e5ff,transparent:true,opacity:.11});
 const world = new THREE.Group(); scene.add(world);
+let ownedLevelResources = [];
 let arenaLoaded = false;
 function buildArena(level) {
   world.clear();
+  for (const resource of ownedLevelResources) resource.dispose();
+  ownedLevelResources = [];
   box(world,matFloor,0,-.34,0,level.half*2,.68,level.half*2);
   const gridPoints=[];
   for(let s=-level.half;s<=level.half;s+=2){gridPoints.push(-level.half,.016,s,level.half,.016,s,s,.016,-level.half,s,.016,level.half);}
   const gridGeo = new THREE.BufferGeometry(); gridGeo.setAttribute('position',new THREE.Float32BufferAttribute(gridPoints,3));
   world.add(new THREE.LineSegments(gridGeo, gridMat));
+  ownedLevelResources.push(gridGeo);
   for(const [x,y,z,w,h,d] of level.obstacles) {
     box(world,matDark,x,y,z,w,h,d);
     const neon = Math.abs(x+z)%3===0?0xff6b61:0x00e5ff;
@@ -133,7 +138,7 @@ function burst(pos,color){const mat=new THREE.MeshBasicMaterial({color,transpare
 function removeTransient(){for(const list of [beams,effects])for(let i=list.length-1;i>=0;i--){const item=list[i];if(performance.now()>item.until){scene.remove(item.mesh);if(list===beams){item.mesh.geometry.dispose();item.mesh.material.dispose();}else { /* shared geometry, material disposed by time-scoped visual */ item.mesh.material.dispose(); }list.splice(i,1);}}}
 function join(){if(!socket.connected)return;socket.emit('join',{name:localStorage.getItem('overcore.name')||''});}
 function requestLock(){if(document.pointerLockElement!==renderer.domElement){const result=renderer.domElement.requestPointerLock?.();if(result&&typeof result.catch==='function')result.catch(()=>{paused=true;show('pause',true);});}}
-function start(){initSound();active=true;show('menu',false);if(socket.connected)join();else {socket.connect();ui.menuError.textContent='WAITING FOR SERVER...';}}
+function start(){initSound();active=true;show('menu',false);requestLock();if(socket.connected)join();else {socket.connect();ui.menuError.textContent='WAITING FOR SERVER...';}}
 $('play').addEventListener('click',start);
 $('resume').addEventListener('click',()=>{paused=false;show('pause',false);requestLock();});
 $('leave').addEventListener('click',()=>{active=false;joined=false;paused=false;socket.disconnect();socket.connect();clearRemotes();selfId=null;reactor.visible=true;show('hud',false);show('pause',false);show('menu',true);document.exitPointerLock?.();});
