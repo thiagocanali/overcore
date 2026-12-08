@@ -67,3 +67,27 @@ test('HTTP, player join, replicated state, authoritative combat and disconnect',
   const left=once(b,'left');a.disconnect();assert.equal(await left,av.id);
   assert.equal(players.size,1);
 });
+
+test('malformed join payloads do not crash the arena or corrupt player names', async (t) => {
+  const { server, io } = createApp();
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(async () => {
+    io.disconnectSockets(true);
+    await new Promise(resolve => server.close(resolve));
+    players.clear();
+  });
+  const base = `http://127.0.0.1:${server.address().port}`;
+  for (const payload of [null, [], 42, { name: 42 }]) {
+    const socket = client(base, { transports: ['websocket'], reconnection: false });
+    try {
+      await once(socket, 'connect');
+      const welcome = once(socket, 'welcome');
+      socket.emit('join', payload);
+      const result = await welcome;
+      assert.equal(result.player.name, `CORE-${result.id.slice(0, 4)}`);
+      assert.equal((await fetch(`${base}/health`)).status, 200);
+    } finally {
+      socket.disconnect();
+    }
+  }
+});

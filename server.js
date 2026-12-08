@@ -250,7 +250,7 @@ function createApp() {
     socket.on('join', (data = {}) => {
       if (players.has(socket.id)) return;
       if (players.size >= CFG.maxPlayers) return socket.emit('joinError', 'Arena cheia.');
-      const supplied = typeof data.name === 'string' ? data.name.trim().slice(0, CFG.maxName) : '';
+      const supplied = typeof data?.name === 'string' ? data.name.trim().slice(0, CFG.maxName) : '';
       const name = supplied.replace(/[^\p{L}\p{N}_ -]/gu, '') || `CORE-${socket.id.slice(0, 4)}`;
       const p = createPlayer(socket.id, name);
       socket.emit('welcome', { id: socket.id, player: snapshot(p), cfg: CFG, level: LEVEL });
