@@ -1,4 +1,4 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import * as THREE from '/vendor/three.module.js';
 
 // OVERCORE client. Combat authority and player movement live on the Node.js server.
 const $ = id => document.getElementById(id);

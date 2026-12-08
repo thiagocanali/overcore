@@ -241,6 +241,10 @@ function createApp() {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.static(path.join(__dirname, 'public')));
+  // Serve only the pinned browser module, not the rest of node_modules.
+  app.get('/vendor/three.module.js', (_req, res) => {
+    res.sendFile(path.join(path.dirname(require.resolve('three')), 'three.module.js'));
+  });
   app.get('/health', (_req, res) => res.json({ status: 'ok', online: players.size }));
   app.get('/config', (_req, res) => res.json({ cfg: CFG, level: LEVEL }));
   const server = http.createServer(app);

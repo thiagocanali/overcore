@@ -34,7 +34,7 @@ Movement generates Overdrive. Full charge grants +30% firing rate. Heat replaces
 ## Architecture
 
 - `server.js`: Express static hosting; Socket.io; 30 Hz server-owned movement simulation, geometry collision, raycast damage, heat and overdrive validation, FFA score, respawn; 15 Hz snapshots. Client cannot submit damage, score, health or authoritative coordinates.
-- `public/game.js`: Three.js from CDN; procedural geometry, visual effects, pointer lock, client camera smoothing, interpolation of remote actors, input publishing, sound via Web Audio.
+- `public/game.js`: Three.js 0.170.0 served by the same Node server (no required CDN); procedural geometry, visual effects, pointer lock, client camera smoothing, interpolation of remote actors, input publishing, sound via Web Audio.
 - `public/index.html` and `public/style.css`: responsive menu, settings, help, HUD and rankings.
 - `test/server.test.js`: HTTP and multiplayer integration tests (run with `npm test`).
 

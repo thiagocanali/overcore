@@ -32,6 +32,13 @@ test('HTTP, player join, replicated state, authoritative combat and disconnect',
   const base=`http://127.0.0.1:${server.address().port}`;
   const health=await fetch(`${base}/health`);assert.equal(health.status,200);assert.equal((await health.json()).status,'ok');
   assert.match(await (await fetch(base)).text(),/OVERCORE/);
+  const game = await (await fetch(`${base}/game.js`)).text();
+  assert.match(game, /from '\/vendor\/three\.module\.js'/);
+  const three = await fetch(`${base}/vendor/three.module.js`);
+  assert.equal(three.status, 200);
+  assert.match(three.headers.get('content-type'), /javascript/);
+  assert.match(await three.text(), /const REVISION = '170'/);
+  assert.equal((await fetch(`${base}/vendor/three.cjs`)).status, 404);
   assert.ok((await (await fetch(`${base}/config`)).json()).cfg);
   const a=client(base,{transports:['websocket'],reconnection:false}),b=client(base,{transports:['websocket'],reconnection:false});
   t.after(()=>{a.disconnect();b.disconnect();});
