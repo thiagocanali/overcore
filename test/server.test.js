@@ -98,3 +98,12 @@ test('malformed join payloads do not crash the arena or corrupt player names', a
     }
   }
 });
+
+// Browser settings must preserve an intentional zero-volume preference after reload.
+test('browser settings normalization preserves mute while rejecting invalid values', () => {
+  const { readFileSync } = require('node:fs');
+  const { join } = require('node:path');
+  const client = readFileSync(join(__dirname, '../public/game.js'), 'utf8');
+  assert.match(client, /Number\.isFinite\(value\) \? value : defaults\[key\]/);
+  assert.doesNotMatch(client, /Number\(settings\[key\]\) \|\| defaults\[key\]/);
+});
