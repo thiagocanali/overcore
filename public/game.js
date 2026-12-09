@@ -8,7 +8,10 @@ const defaults = { sensitivity: 1, volume: 55, quality: 'medium', fov: 85, effec
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem('overcore.settings') || '{}') || {}; } catch { /* reset corrupt settings */ }
 const settings = { ...defaults, ...saved };
-for (const key of ['sensitivity','volume','fov']) settings[key] = clamp(Number(settings[key]) || defaults[key],key==='fov'?65:key==='volume'?0:0.4,key==='fov'?110:key==='volume'?100:3);
+for (const key of ['sensitivity','volume','fov']) {
+  const value = Number(settings[key]);
+  settings[key] = clamp(Number.isFinite(value) ? value : defaults[key], key==='fov'?65:key==='volume'?0:0.4, key==='fov'?110:key==='volume'?100:3);
+}
 if (!['low','medium','high'].includes(settings.quality)) settings.quality = 'medium';
 settings.effects = !!settings.effects;
 const show = (id, yes) => ui[id].classList.toggle('hidden', !yes);
