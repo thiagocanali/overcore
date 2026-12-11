@@ -1,0 +1,22 @@
+{
+  "name": "overcore",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OVERCORE — Momentum Is Power. Real-time browser arena FPS.",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --input-type=module --check < public/game.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}
